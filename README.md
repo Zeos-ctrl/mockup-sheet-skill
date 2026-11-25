@@ -26,3 +26,7 @@ Restart Claude Code, then ask for mock-ups or a design sheet, e.g. "make a desig
 ```sh
 rm ~/.claude/skills/mockup-sheet
 ```
+
+## License
+
+MIT, see [LICENSE](LICENSE).
