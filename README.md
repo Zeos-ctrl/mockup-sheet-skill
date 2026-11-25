@@ -1,0 +1,28 @@
+# mockup-sheet
+
+A Claude Code skill that turns a product idea plus reference websites into a full UI design sheet: `DESIGN.md`, one shared CSS file, and a `screens.html` with every page as desktop + phone mock-ups, day/night themes, a playable motion lab, and headless-browser checks.
+
+See [`mockup-sheet/SKILL.md`](mockup-sheet/SKILL.md) for how it works.
+
+## Requirements
+
+- Python 3 with Pillow (`pip install pillow`)
+- Node 22+
+- Chromium or Chrome (or set `BROWSER=/path/to/chrome`)
+
+## Install
+
+```sh
+git clone <repo-url> ~/src/mockup-sheet-skill
+ln -s ~/src/mockup-sheet-skill/mockup-sheet ~/.claude/skills/mockup-sheet
+```
+
+The symlink means `git pull` updates the skill. To install for one project only, link into `<project>/.claude/skills/` instead. Prefer a copy? `cp -r mockup-sheet ~/.claude/skills/`.
+
+Restart Claude Code, then ask for mock-ups or a design sheet, e.g. "make a design sheet for X in the style of these sites".
+
+## Uninstall
+
+```sh
+rm ~/.claude/skills/mockup-sheet
+```
