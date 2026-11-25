@@ -13,7 +13,7 @@ See [`mockup-sheet/SKILL.md`](mockup-sheet/SKILL.md) for how it works.
 ## Install
 
 ```sh
-git clone <repo-url> ~/src/mockup-sheet-skill
+git clone git@github.com:Zeos-ctrl/mockup-sheet-skill.git ~/src/mockup-sheet-skill
 ln -s ~/src/mockup-sheet-skill/mockup-sheet ~/.claude/skills/mockup-sheet
 ```
 
