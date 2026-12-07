@@ -17,7 +17,7 @@ There are two forms; pick one and say which:
 Creator tools and indie products, launches, events and fairs, newsletters, communities, snacks and drinks for a young
 audience, portfolios that want personality.
 
-**Not for** finance, health or law (Swiss), long reading (Editorial), all-day tools (Bento).
+**Not for** finance, health or law (Swiss), long reading (Editorial), tools people use all day (the shadows and colour get tiring).
 
 ## Colour
 

@@ -6,7 +6,7 @@ settles something that applies everywhere, and to a theme's guide when it only a
 
 ## Themes
 
-Start every sheet from a theme: **Editorial** (the default), **Swiss**, **Bento** or **Neobrutalism**. See `themes/README.md` for how to
+Start every sheet from a theme: **Editorial** (the default), **Swiss** or **Neobrutalism**. See `themes/README.md` for how to
 choose, and copy `assets/themes/<name>.css` over the sheet's `app.css`. Say in DESIGN.md which theme you started from
 and what you changed.
 
@@ -32,7 +32,7 @@ and what you changed.
 ## Type
 
 - **Two voices at most, and never a serif with a mono.** A sans plus a serif (Editorial), one sans in several weights
-  (Swiss), or a sans plus a mono (Bento).
+  (Swiss), or a sans plus a mono (Neobrutalism's labels).
 - Free fonts in the sheet (Google Fonts); name the paid original they stand in for and suggest self-hosting.
 - Tabular figures wherever numbers line up.
 

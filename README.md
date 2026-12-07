@@ -15,7 +15,6 @@ adapts it to your references.
 | **Editorial** (default) | Magazines, journals, long reads, brands with a story. Serif headlines, italic names, small-caps metadata, warm paper | [editorial.md](mockup-sheet/references/themes/editorial.md) | [editorial.css](mockup-sheet/assets/themes/editorial.css) |
 | **Swiss** | Studios, architects, exhibitions, precise tech and SaaS. A visible 12-column grid, one sans, flush left, one red | [swiss.md](mockup-sheet/references/themes/swiss.md) | [swiss.css](mockup-sheet/assets/themes/swiss.css) |
 | **Neobrutalism** | Creator tools, launches, events, young brands. 2px outlines, 4px shadows, highlighted headlines, one signature colour | [neobrutalism.md](mockup-sheet/references/themes/neobrutalism.md) | [neobrutalism.css](mockup-sheet/assets/themes/neobrutalism.css) |
-| **Bento** | Dashboards, admin tools, app interfaces. Rounded tiles, dark-first greys, big light numbers, mono labels | [bento.md](mockup-sheet/references/themes/bento.md) | [bento.css](mockup-sheet/assets/themes/bento.css) |
 
 Each theme is drawn from real sites, mostly from Awwwards' curated collections, read from their CSS and screenshots;
 see [research.md](mockup-sheet/references/themes/research.md). How to choose and the shared token names are in the

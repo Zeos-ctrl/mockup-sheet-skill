@@ -15,7 +15,7 @@ There are two forms; pick one per project and say which:
 Magazines, journals, blogs and newsletters; long reads; brands with a story (cafés, restaurants, hotels, fashion,
 craft), photographers, studios, culture and travel.
 
-**Not for** dense data or tools (Bento), an offer that must be understood at a glance (Swiss), or something that has
+**Not for** dense data or tools, an offer that must be understood at a glance (Swiss), or something that has
 to shout (Neobrutalism).
 
 ## Colour

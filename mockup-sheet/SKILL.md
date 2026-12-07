@@ -43,7 +43,7 @@ Paths to `scripts/` and `assets/` in this file are relative to this skill's own 
 
 **Read `references/house-style.md` first.** It is the user's standing style in every theme: the signal colour,
 notices, type rules, radius, motion, wording and phone. Then pick a **theme** from `references/themes/` (Editorial,
-the default; Swiss; Bento; or Neobrutalism) and read its guide: colours, fonts, type scale, layout, components, imagery, motion and
+the default; Swiss; or Neobrutalism) and read its guide: colours, fonts, type scale, layout, components, imagery, motion and
 the projects it suits. The references and the user's requests for this project win where they differ; anything new
 they settle goes back into the house style (if it applies everywhere) or the theme's guide.
 
@@ -84,7 +84,7 @@ from each and say why. A table "idea → where it shows up" in DESIGN.md keeps t
 ## 3. Build the system
 
 - **Start from a theme.** Choose it from what people come to do (read or be persuaded → Editorial; understand an
-  offer → Swiss; do work or check status → Bento; be noticed → Neobrutalism; see `references/themes/README.md`), say which in one line, and copy
+  offer, or an app → Swiss; be noticed → Neobrutalism; see `references/themes/README.md`), say which in one line, and copy
   `assets/themes/<name>.css` over the sheet's `app.css` (the template ships with Editorial). Swap the fonts `<link>`
   in `screens.html` for the one named at the top of that file. Then adjust tokens to the references.
 - **Tokens first**, on `:root`, redefined for dark under `@media (prefers-color-scheme: dark)` guarded by

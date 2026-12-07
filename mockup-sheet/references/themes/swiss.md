@@ -10,7 +10,7 @@ Obys's Grids and DES, the XV Bienal, Arte Charpentier, Experimental Jetset and V
 Studios, architects and engineers, design schools and courses, exhibitions and biennials, furniture and premium
 products, tech and SaaS that want to look precise, documentation, annual reports.
 
-**Not for** warm or handmade brands (Editorial), loud launches (Neobrutalism), working tools (Bento).
+**Not for** warm or handmade brands (Editorial), loud launches (Neobrutalism). For apps and dashboards there is no theme yet; Swiss is the closest start.
 
 ## Colour
 
