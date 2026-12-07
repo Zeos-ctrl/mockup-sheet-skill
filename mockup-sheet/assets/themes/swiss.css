@@ -1,0 +1,60 @@
+/* Theme: Swiss. Guide: references/themes/swiss.md · Evidence: references/themes/research.md
+   The International Typographic Style: light grey, a visible 12-column grid, one sans at regular and medium weight, flush left, one red used once.
+   Fonts (put this <link> in screens.html):
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+   Token names are shared by every theme (references/themes/README.md), so components move between themes. */
+
+:root{
+  --paper:#f0f0ee;--wash:#e4e4e1;--card:#ffffff;--ink:#000000;--muted:#6b6b6b;--rule:#000000;--dark:#000000;--on-dark:#f0f0ee;--accent:#d72000;--signal:#d72000;--on-signal:#fff;
+  --display:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;   /* for Helvetica Now, Neue Haas Grotesk */
+  --body:var(--display);--label:var(--display);
+  --guide:rgba(0,0,0,.09);   /* the visible column rules */
+  --fs:18px;--fs-m:16px;--lh:1.45;--ls:-.01em;
+  --r:0px;            /* no radius */
+  --m:40px;--gut:20px;--cols:12;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#111111;--wash:#1b1b1b;--card:#181818;--ink:#f0f0ee;--muted:#8e8e8a;--rule:#f0f0ee;--dark:#000000;--on-dark:#f0f0ee;--accent:#ff3a1a;--signal:#e0301a;--guide:rgba(255,255,255,.08);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#111111;--wash:#1b1b1b;--card:#181818;--ink:#f0f0ee;--muted:#8e8e8a;--rule:#f0f0ee;--dark:#000000;--on-dark:#f0f0ee;--accent:#ff3a1a;--signal:#e0301a;--guide:rgba(255,255,255,.08);color-scheme:dark}
+
+/* one root per frame, so frames never inherit the sheet's styles. Rename `.ui` to the project's name. */
+.ui{background:var(--paper);color:var(--ink);font:400 var(--fs)/var(--lh) var(--body);letter-spacing:var(--ls,0);
+  -webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;position:relative;height:100%;overflow:hidden;display:flex;flex-direction:column}
+.ui *{box-sizing:border-box}
+/* :where() keeps the reset at zero specificity, so .btn and friends still win */
+.ui :where(button,input,textarea,select){font:inherit;color:inherit;letter-spacing:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;border-radius:var(--r)}
+.ui :where(a){color:inherit;text-decoration:none}
+.ui :where(h1,h2,h3,p,figure,ul,ol,dl,dd,blockquote){margin:0;padding:0;font-weight:inherit}
+.ui :where(ul,ol){list-style:none}
+.ui :focus-visible{outline:1.5px solid currentColor;outline-offset:3px}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;min-height:0}
+.mu{color:var(--muted)}
+.dark{background:var(--dark);color:var(--on-dark)}
+/* one family at regular and medium weight; flush left on a 12-column grid that you can see */
+.grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--gut);padding:0 var(--m)}
+.guides{position:relative}
+.guides::before{content:"";position:absolute;inset:0 var(--m);pointer-events:none;
+  background:repeating-linear-gradient(90deg,var(--guide) 0 1px,transparent 1px calc((100% - (var(--cols) - 1) * var(--gut)) / var(--cols)),
+    var(--guide) 0 calc((100% - (var(--cols) - 1) * var(--gut)) / var(--cols) + 1px),transparent 0 calc((100% - (var(--cols) - 1) * var(--gut)) / var(--cols) + var(--gut)))}
+.display{font:500 var(--ts,150px)/.9 var(--display);letter-spacing:-.055em}
+.statement{font:400 32px/1.22 var(--display);letter-spacing:-.02em}     /* statements as big paragraphs */
+.h2,.v-title{font:500 32px/1.1 var(--display);letter-spacing:-.025em}
+.label,.meta{font:400 12px/1.35 var(--label);letter-spacing:0;font-variant-numeric:tabular-nums}   /* meta: "2026 / 6h / Season 02" */
+.v{font:400 var(--fs)/var(--lh) var(--body);max-width:62ch}
+.rule{border-top:1px solid var(--rule)}
+.square{display:inline-block;width:.8em;height:.8em;background:var(--ink);vertical-align:-.02em}
+/* buttons: black rectangles with an arrow; secondary actions are plain underlined links */
+.btn{display:inline-flex;align-items:center;gap:12px;height:44px;padding:0 18px;background:var(--ink);color:var(--paper);font:500 15px/1 var(--label);white-space:nowrap}
+.btn::after{content:"→"}
+.btn.ghost{background:none;color:var(--ink);padding:0;height:auto;text-decoration:underline;text-underline-offset:4px}
+.btn.ghost::after{content:none}
+/* components live in components/<name>.css; keep only shared primitives here */
+@media (prefers-reduced-motion:reduce){.ui *{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
+
+/* ---- phone: the same pages under .m (the sheet puts each 'win' page in a phone frame too) ----
+   Safe areas: the sheet's status bar takes the top 59px; keep the bottom 34px clear (home indicator). */
+.m .ui{--m:20px;--fs:var(--fs-m)}
+.m .ui .scroll{padding-bottom:34px}
+.m .ui{--cols:4;--gut:12px}.m .display{--ts:64px}.m .statement{font-size:22px}

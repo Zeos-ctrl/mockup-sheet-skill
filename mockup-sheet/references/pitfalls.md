@@ -26,9 +26,11 @@ Traps hit while building a real sheet, and the fix for each.
   below it (a phone bezel drawn with `box-shadow`, a frame's outline). Pad the wrapper's content.
 - **Class names collide with sheet styles.** The sheet's own `.sw` (swatches) and `.src` (mono source line) restyled
   new components that reused those names. Prefix new components or grep before naming.
-- **The sheet's `.shot h2` outranks a component's heading class.** `.shot h2{font:…}` (0,1,1) beats `.title-h{…}`
-  (0,1,0), so section titles rendered at 22px in the serif. Raise the component rule (`.tt .tt-h`, `.rd .grp>h2`) or
-  don't use `h2` for component headings.
+- **The sheet's frame title rule must not reach into frames.** It was `.shot h2{font:…}` (0,1,1), which beat every
+  component heading class (0,1,0), so section titles rendered at 22px in the serif. Now `.shot>h2`; if you write sheet
+  chrome rules, use the child combinator so they stop at the frame.
+- **`letter-spacing` in `em` is inherited as a fixed length.** A 300px headline with `-.05em` passes −15px to a
+  sticker inside it, squashing its text to nothing. Give small things set inside big type their own `letter-spacing`.
 - **Don't name a size class `m`.** `.m` is the phone scope, so `.m .x` phone rules also hit a desktop element inside a
   `size: 'm'` component. Use `md`.
 - **Inline custom properties beat stylesheet ones.** A phone rule `--cols:2` loses to `style="--cols:6"` on the shared

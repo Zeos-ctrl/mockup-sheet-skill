@@ -1,5 +1,5 @@
 /* the sheet itself (this page only): top bar, frames, notes, motion-lab benches. Never shipped. */
-body{margin:0;background:var(--paper);color:var(--ink);font:13px/1.5 var(--mono)}
+body{margin:0;background:var(--paper);color:var(--ink);font:13px/1.5 ui-monospace,Menlo,Consolas,monospace}   /* the sheet's own chrome; never shipped, so it may differ from the theme */
 .topbar{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--paper);border-bottom:1px solid var(--rule);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
 .topbar select,.topbar button{font:inherit;color:inherit;background:none;border:1px solid var(--rule);padding:4px 8px;text-transform:inherit;letter-spacing:inherit;cursor:pointer}
 .topbar [aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
@@ -8,8 +8,8 @@ body{margin:0;background:var(--paper);color:var(--ink);font:13px/1.5 var(--mono)
 main{display:flex;flex-direction:column;align-items:center;gap:56px;min-width:0}
 .grp-h{margin:24px 0 -32px;font-size:11px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.2em}
 .shot{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;scroll-margin-top:64px}
-.shot h2{margin:0;font:400 22px/24px var(--serif)}
-.shot .note{margin:0;max-width:720px;color:var(--muted);text-align:center;font:15px/21px var(--serif)}
+.shot>h2{margin:0;font:400 22px/24px var(--serif,Georgia,serif)}
+.shot .note{margin:0;max-width:720px;color:var(--muted);text-align:center;font:15px/21px var(--serif,Georgia,serif)}
 .shot .note b{color:var(--ink);font-weight:400;font-style:italic}
 .shot .shot-src{margin:0;font-size:10px;color:var(--muted);letter-spacing:.06em}
 .frame{max-width:100%;overflow-x:auto;padding-bottom:4px}

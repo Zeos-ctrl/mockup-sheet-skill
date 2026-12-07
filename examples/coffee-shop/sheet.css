@@ -8,7 +8,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font:13px/1.5 var(--mono)
 main{display:flex;flex-direction:column;align-items:center;gap:56px;min-width:0}
 .grp-h{margin:24px 0 -32px;font-size:11px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.2em}
 .shot{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;scroll-margin-top:64px}
-.shot h2{margin:0;font:400 22px/24px var(--serif)}
+.shot>h2{margin:0;font:400 22px/24px var(--serif)}
 .shot .note{margin:0;max-width:720px;color:var(--muted);text-align:center;font:15px/21px var(--serif)}
 .shot .note b{color:var(--ink);font-weight:400;font-style:italic}
 .shot .shot-src{margin:0;font-size:10px;color:var(--muted);letter-spacing:.06em}

@@ -1,0 +1,65 @@
+/* Theme: Editorial. Guide: references/themes/editorial.md · Evidence: references/themes/research.md
+   A magazine: serif headlines at regular weight, italic for names, serif reading text, small sans caps for metadata, warm paper.
+   Fonts (put this <link> in screens.html):
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=Inter+Tight:wght@400;500;600;700&display=swap">
+   Token names are shared by every theme (references/themes/README.md), so components move between themes. */
+
+:root{
+  --paper:#f5f1ea;--wash:#ebe5da;--card:#fbf9f5;--ink:#1b1917;--muted:#6e685f;--rule:rgba(27,25,23,.22);--dark:#1b1917;--on-dark:#f5f1ea;--accent:#1b1917;--signal:#e2560f;--on-signal:#fff;
+  --display:"Newsreader",Georgia,serif;                    /* headlines, regular or light weight; for GT Super, Caslon */
+  --serif:var(--display);
+  --body:"Newsreader",Georgia,serif;                       /* reading text */
+  --label:"Inter Tight","Helvetica Neue",Arial,sans-serif;   /* metadata, labels, buttons; for Graphik */
+  --grotesk:var(--label);                                  /* the brand variant's bold caps titles */
+  --fs:20px;--fs-m:17px;--lh:1.55;--ls:0;
+  --r:0px;            /* no radius */
+  --m:56px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#171615;--wash:#211f1d;--card:#1d1b1a;--ink:#efe9df;--muted:#9a9288;--rule:rgba(239,233,223,.2);--dark:#0c0b0b;--on-dark:#efe9df;--accent:#efe9df;--signal:#c2440a;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#171615;--wash:#211f1d;--card:#1d1b1a;--ink:#efe9df;--muted:#9a9288;--rule:rgba(239,233,223,.2);--dark:#0c0b0b;--on-dark:#efe9df;--accent:#efe9df;--signal:#c2440a;color-scheme:dark}
+
+/* one root per frame, so frames never inherit the sheet's styles. Rename `.ui` to the project's name. */
+.ui{background:var(--paper);color:var(--ink);font:400 var(--fs)/var(--lh) var(--body);letter-spacing:var(--ls,0);
+  -webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;position:relative;height:100%;overflow:hidden;display:flex;flex-direction:column}
+.ui *{box-sizing:border-box}
+/* :where() keeps the reset at zero specificity, so .btn and friends still win */
+.ui :where(button,input,textarea,select){font:inherit;color:inherit;letter-spacing:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;border-radius:var(--r)}
+.ui :where(a){color:inherit;text-decoration:none}
+.ui :where(h1,h2,h3,p,figure,ul,ol,dl,dd,blockquote){margin:0;padding:0;font-weight:inherit}
+.ui :where(ul,ol){list-style:none}
+.ui :focus-visible{outline:1.5px solid currentColor;outline-offset:3px}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;min-height:0}
+.mu{color:var(--muted)}
+.dark{background:var(--dark);color:var(--on-dark)}
+/* magazine voice: serif headlines at regular weight, italic for names; small tracked sans caps for metadata */
+.display{font:350 var(--ts,112px)/.96 var(--display);font-optical-sizing:auto;letter-spacing:-.025em}
+.display i,.v-title i{font-style:italic;font-weight:300}
+.v-title{font:400 40px/1.05 var(--display);letter-spacing:-.015em}
+.v{font:400 var(--fs)/var(--lh) var(--body)}
+.label,.kicker{font:500 12px/1.3 var(--label);letter-spacing:.1em;text-transform:uppercase}   /* kicker: "INTERVIEW · OMAN · 8 MIN READ" */
+.dek{font:400 26px/1.3 var(--display);font-style:italic}
+/* section heading with a hairline running to "View all" (Kinfolk) */
+.sec-head{display:flex;align-items:baseline;gap:20px}
+.sec-head::after{content:"";order:1;flex:1;border-bottom:1px solid var(--rule)}
+.sec-head>a{order:2;font:500 12px/1 var(--label);letter-spacing:.1em;text-transform:uppercase}
+/* a black block behind one headline line (The Fold) */
+.inverse{background:var(--ink);color:var(--paper);padding:0 .14em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+/* brand variant (White Coffee): bold uppercase grotesk titles under a serif surtitle */
+.display.brand{font:700 var(--ts,116px)/.86 var(--grotesk);letter-spacing:-.035em;text-transform:uppercase}
+.sec{padding:112px var(--m)}
+/* buttons: small outlined rectangles in sans caps, or a plain underlined link */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:42px;padding:0 22px;box-shadow:inset 0 0 0 1px currentColor;
+  font:500 12px/1 var(--label);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.btn.solid{background:var(--ink);color:var(--paper);box-shadow:none}
+.btn.ghost{box-shadow:none;padding:0;height:auto;text-decoration:underline;text-underline-offset:5px}
+/* components live in components/<name>.css; keep only shared primitives here */
+@media (prefers-reduced-motion:reduce){.ui *{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
+
+/* ---- phone: the same pages under .m (the sheet puts each 'win' page in a phone frame too) ----
+   Safe areas: the sheet's status bar takes the top 59px; keep the bottom 34px clear (home indicator). */
+.m .ui{--m:20px;--fs:var(--fs-m)}
+.m .ui .scroll{padding-bottom:34px}
+.m .display{--ts:48px}.m .v-title{font-size:28px}.m .dek{font-size:20px}.m .sec{padding:56px var(--m)}

@@ -1,0 +1,67 @@
+/* Theme: Neobrutalism. Guide: references/themes/neobrutalism.md · Evidence: references/themes/research.md
+   The neobrutalist canon (Gumroad, RetroUI, neobrutalism.dev): a pale tinted ground, 2px black outlines, 4px hard
+   shadows, one signature colour, a friendly grotesk, highlighter blocks behind words, things that lift and press.
+   Fonts (put this <link> in screens.html):
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&family=Space+Mono:wght@400;700&display=swap">
+   Token names are shared by every theme (references/themes/README.md), so components move between themes. */
+
+:root{
+  --paper:#f4f4f0;--wash:#fff4d6;--card:#ffffff;--ink:#000000;--muted:#4b4b4b;--rule:#000000;--dark:#000000;--on-dark:#f4f4f0;
+  /* one signature colour, up to two supporting; decoration only (Gumroad pink, its yellow, a blue) */
+  --accent:#ff90e8;--sup1:#ffc900;--sup2:#5294ff;--sup3:#05e17a;
+  --signal:#ff4d50;--on-signal:#fff;   /* "needs you": the kits' destructive red, never used as decoration */
+  --display:"Bricolage Grotesque","Arial Black",Arial,sans-serif;   /* for ABC Favorit, Druk Wide */
+  --body:"DM Sans",Arial,sans-serif;
+  --label:"Space Mono",ui-monospace,Menlo,monospace;
+  --fs:18px;--fs-m:16px;--lh:1.45;--ls:0;
+  --r:8px;            /* one radius */
+  --bw:2px;           /* outline */
+  --sh:4px;           /* hard shadow */
+  --m:48px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#121212;--wash:#2a2414;--card:#1c1c1c;--ink:#f4f4f0;--muted:#b9b9b2;--rule:#f4f4f0;--dark:#f4f4f0;--on-dark:#121212;--signal:#ff5d60;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#121212;--wash:#2a2414;--card:#1c1c1c;--ink:#f4f4f0;--muted:#b9b9b2;--rule:#f4f4f0;--dark:#f4f4f0;--on-dark:#121212;--signal:#ff5d60;color-scheme:dark}
+
+/* one root per frame, so frames never inherit the sheet's styles. Rename `.ui` to the project's name. */
+.ui{background:var(--paper);color:var(--ink);font:400 var(--fs)/var(--lh) var(--body);letter-spacing:var(--ls,0);
+  -webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;position:relative;height:100%;overflow:hidden;display:flex;flex-direction:column}
+.ui *{box-sizing:border-box}
+.ui :where(button,input,textarea,select){font:inherit;color:inherit;letter-spacing:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;border-radius:var(--r)}
+.ui :where(a){color:inherit;text-decoration:none}
+.ui :where(h1,h2,h3,p,figure,ul,ol,dl,dd){margin:0;padding:0;font-weight:inherit}
+.ui :where(ul,ol){list-style:none}
+.ui :focus-visible{outline:2px solid var(--sup2);outline-offset:3px}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;min-height:0}
+.mu{color:var(--muted)}
+.dark{background:var(--dark);color:var(--on-dark)}
+/* grid paper (neobrutalism.dev) */
+.paper-grid{background-color:var(--paper);background-image:linear-gradient(var(--grid,rgba(0,0,0,.07)) 1px,transparent 1px),linear-gradient(90deg,var(--grid,rgba(0,0,0,.07)) 1px,transparent 1px);background-size:32px 32px}
+/* the look: 2px outlines and 4px hard shadows on everything that matters */
+.box{background:var(--card);border:var(--bw) solid var(--rule);border-radius:var(--r);box-shadow:var(--sh) var(--sh) 0 var(--rule)}
+/* headlines in sentence case, heavy, with highlighter blocks behind key words */
+.display{font:800 var(--ts,104px)/.95 var(--display);letter-spacing:-.035em}
+.mark{background:var(--mk,var(--accent));color:#000;padding:0 .12em;border:var(--bw) solid var(--rule);border-radius:.12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.label{font:700 13px/1.2 var(--label);letter-spacing:.02em;text-transform:uppercase}
+.v{font:400 var(--fs)/var(--lh) var(--body)}
+.v-title{font:700 30px/1.1 var(--display);letter-spacing:-.02em}
+.sticker{display:inline-block;padding:7px 13px;border:var(--bw) solid var(--rule);border-radius:999px;background:var(--sup1);color:#000;font:700 13px/1 var(--label);letter-spacing:.02em;text-transform:uppercase;rotate:-4deg;vertical-align:middle}
+.star{display:inline-block;width:var(--s,40px);aspect-ratio:1;background:var(--c,var(--sup1));clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+/* buttons lift on hover and press on click */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 22px;background:var(--accent);color:#000;
+  border:var(--bw) solid var(--rule);border-radius:var(--r);box-shadow:var(--sh) var(--sh) 0 var(--rule);font:700 17px/1 var(--body);letter-spacing:0;white-space:nowrap;
+  transition:translate .1s,box-shadow .1s}
+.btn:hover{translate:-2px -2px;box-shadow:calc(var(--sh) + 2px) calc(var(--sh) + 2px) 0 var(--rule)}
+.btn:active{translate:var(--sh) var(--sh);box-shadow:0 0 0 var(--rule)}
+.btn.ghost{background:var(--card);color:var(--ink)}
+.btn.dark{background:var(--ink);color:var(--paper)}
+/* notices: outlined in the signal colour all the way round (house style) */
+.notice{border:var(--bw) solid var(--signal);border-radius:var(--r);color:var(--signal);background:var(--card);padding:12px 16px;font-weight:600}
+@media (prefers-reduced-motion:reduce){.ui *{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
+
+/* ---- phone ---- safe areas: status bar 59px (the sheet's), keep the bottom 34px clear */
+.m .ui{--m:18px;--fs:var(--fs-m);--sh:3px}
+.m .ui .scroll{padding-bottom:34px}
+.m .display{--ts:48px}

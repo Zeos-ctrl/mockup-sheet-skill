@@ -3,3 +3,6 @@
 .tile .well{width:100%;aspect-ratio:3/4;background:var(--wash);transition:transform .3s}
 .tile:hover .well{transform:scale(1.02)}
 .m .grid{--cols:2!important}   /* phone; !important beats an inline --cols on the desktop markup */
+/* the motion lab's example animation lives with the component it animates */
+.pop{animation:pop .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
