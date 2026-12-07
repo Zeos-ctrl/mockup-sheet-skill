@@ -1,0 +1,45 @@
+/* <project> — one stylesheet for every surface (site and app). Rename the root class `.ui` to the project's name. */
+
+:root{
+  --paper:#f5f2ef;   /* ground */
+  --wash:#ebe7e2;    /* panels, image wells, inputs */
+  --ink:#070707;     /* type, primary buttons */
+  --muted:#8c8c8c;   /* secondary text */
+  --rule:#b5b3ae;    /* 1px lines */
+  --accent:var(--ink);
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --serif:"Newsreader",Georgia,serif;
+  --m:16px;          /* side margin and gutter */
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0f0e0d;--wash:#1a1918;--ink:#ece8e2;--muted:#85807a;--rule:#383532;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0f0e0d;--wash:#1a1918;--ink:#ece8e2;--muted:#85807a;--rule:#383532;color-scheme:dark}
+
+/* one root per frame, so frames never inherit the sheet's styles */
+.ui{background:var(--paper);color:var(--ink);font:400 12px/14px var(--mono);letter-spacing:.015em;text-transform:uppercase;
+  -webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;position:relative;height:100%;overflow:hidden;display:flex;flex-direction:column}
+.ui *{box-sizing:border-box}
+/* :where() keeps the reset at zero specificity, so .btn and friends still win */
+.ui :where(button,input,textarea){font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}
+.ui :focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.scroll{flex:1;overflow-y:auto;scrollbar-width:none}
+.mu{color:var(--muted)}
+.v{font:16px/20px var(--serif);text-transform:none;letter-spacing:-.005em}
+.v-title{font:22px/24px var(--serif);text-transform:none;letter-spacing:-.015em}
+
+/* components live in components/<name>.css; keep only shared primitives here */
+.btn{display:flex;align-items:center;justify-content:center;width:100%;height:48px;background:var(--ink);color:var(--paper);font-weight:500;letter-spacing:.08em}
+.btn.ghost{background:none;color:var(--ink);height:36px;font-weight:400}
+
+/* an example animation for the motion lab */
+.pop{animation:pop .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.pop{animation-duration:.01s}}
+
+/* ---- phone: the same pages under .m (the sheet puts each 'win' page in a phone frame too) ----
+   Safe areas: the sheet's status bar takes the top 59px; keep the bottom 34px clear (home indicator).
+   Typical rules: one column, stat tiles two across, tables trimmed to their key columns. */
+.m .ui{padding-bottom:34px}
+.m [style*="grid-template-columns"]{grid-template-columns:1fr!important}

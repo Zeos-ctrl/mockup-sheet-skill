@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>project UI</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+<!-- product styles: tokens and base, then one file per component -->
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="components/nav.css">
+<link rel="stylesheet" href="components/tile.css">
+<!-- the sheet's own chrome (frames, top bar, benches); never shipped -->
+<link rel="stylesheet" href="sheet.css">
+</head>
+<body>
+<header class="topbar">
+  <span>project · UI draft</span>
+  <select id="jump" aria-label="Jump to a screen"></select>
+  <span class="sp"></span>
+  <button id="actual" aria-pressed="false" title="Show desktop frames at 1920 × 1080, one pixel per pixel">actual size</button>
+  <span role="group" aria-label="Theme"><button data-t="" aria-pressed="true">auto</button> <button data-t="light" aria-pressed="false">day</button> <button data-t="dark" aria-pressed="false">night</button></span>
+</header>
+<div class="page"><main id="screens"></main></div>
+
+<!-- Classic scripts, not modules: modules are blocked on file://. Order matters: sheet, data, components, lab, screens.
+     Each file's top-level consts are visible to the files after it. The sheet renders on DOMContentLoaded. -->
+<script src="sheet.js"></script>
+<script src="data.js"></script>
+<script src="components/nav.js"></script>
+<script src="components/tile.js"></script>
+<script src="components/screen.js"></script>
+<script src="lab/pop.js"></script>
+<script src="screens/system.js"></script>
+<script src="screens/site.js"></script>
+</body>
+</html>
