@@ -10,6 +10,7 @@ See [`mockup-sheet/SKILL.md`](mockup-sheet/SKILL.md) for how it works.
 scroll like [White Coffee](https://white-coffee.com/).
 
 <!-- GIF of the sheet: drag media/sheet-tour.gif into this file on github.com and keep the user-attachments link here -->
+<img width="800" height="500" alt="sheet-tour" src="https://github.com/user-attachments/assets/09b4a1f0-faed-4bad-b4cf-14adc5548656" />
 
 ## Requirements
 
