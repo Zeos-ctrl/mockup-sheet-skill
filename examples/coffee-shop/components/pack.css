@@ -1,0 +1,24 @@
+/* the backdrop is a photo set, so it keeps its own greys in both themes */
+.pack{container-type:inline-size;position:relative;aspect-ratio:4/5;overflow:hidden;display:grid;place-items:center;
+  background:radial-gradient(90% 70% at 30% 10%,#d2cfca,transparent 70%),linear-gradient(180deg,#b9b6b1 0%,#aeaba6 62%,#a29f9a 63%,#9a9792 100%)}
+.pack.dark{background:radial-gradient(90% 70% at 30% 10%,#5b5855,transparent 70%),linear-gradient(180deg,#3b3937 0%,#353331 62%,#2e2c2b 63%,#2a2827 100%)}
+/* floor shadow */
+.pack::after{content:"";position:absolute;left:24%;right:18%;top:76%;height:7%;border-radius:50%;background:rgba(0,0,0,.42);filter:blur(5cqw)}
+.pack-box{position:relative;z-index:1;width:46cqw;height:61cqw;margin-top:2cqw;background:var(--box);color:var(--bink);
+  box-shadow:inset -2.5cqw 0 3cqw -2cqw rgba(0,0,0,.25),inset 1.5cqw 1cqw 3cqw -2cqw rgba(255,255,255,.55),.6cqw 1cqw 2cqw rgba(0,0,0,.18)}
+/* the side of the carton */
+.pack-box::before{content:"";position:absolute;top:0;bottom:0;left:100%;width:7cqw;background:var(--box);transform-origin:left;transform:skewY(-30deg) scaleX(.6);filter:brightness(.72)}
+.pack-win{position:absolute;left:12%;right:12%;top:9%;height:52%}
+.pack-win.arch{border-radius:50% 50% 0 0 / 34% 34% 0 0}
+.pack-win.circle{left:18%;right:18%;height:auto;aspect-ratio:1;border-radius:50%}
+.pack-win.house{clip-path:polygon(0 30%,50% 0,100% 30%,100% 100%,0 100%)}
+.pack-win.tri{clip-path:polygon(50% 0,100% 100%,0 100%)}
+.pack-win.slot{left:38%;right:38%}
+.pack-mark{position:absolute;left:12%;top:68%;font:400 5.4cqw/1 var(--serif);letter-spacing:-.02em}
+.pack-name{position:absolute;left:12%;right:12%;top:77%;font:700 2cqw/1.25 var(--sans);letter-spacing:.06em;text-transform:uppercase}
+.pack-name b{display:block;font-weight:400;letter-spacing:0;text-transform:none;opacity:.75}
+/* the rest bar printed along the bottom: 30 hairlines, the first --d dark */
+.pack-ticks{position:absolute;left:12%;right:12%;bottom:5%;height:1.6cqw;
+  background:repeating-linear-gradient(90deg,currentColor 0 .14cqw,transparent .14cqw calc(100% / 30));
+  -webkit-mask:linear-gradient(90deg,#000 calc(var(--d) / 30 * 100%),rgba(0,0,0,.25) 0);mask:linear-gradient(90deg,#000 calc(var(--d) / 30 * 100%),rgba(0,0,0,.25) 0)}
+.pack.out .pack-box{filter:grayscale(1) opacity(.55)}

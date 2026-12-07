@@ -1,0 +1,23 @@
+.sfeats{display:flex;flex-direction:column;gap:140px}
+.sfeat{display:grid;grid-template-columns:1.2fr 1fr;gap:96px;align-items:center}
+.sfeat.flip .photo{order:2}
+.sfeat-b{display:flex;flex-direction:column;gap:28px}
+.sfeat-room{font-size:22px;line-height:1.4;max-width:520px}
+.sfeat dl{margin:0;border-top:1px solid var(--rule)}
+.sfeat dl div{display:flex;justify-content:space-between;border-bottom:1px solid var(--rule);padding:12px 0;font-size:18px}
+.sfeat dt{font-size:11px;opacity:.7}.sfeat dd{margin:0}
+.sfeat-now{display:flex;align-items:center;gap:18px}
+.sfeat-now .cap{font-size:11px;opacity:.7}
+.sfeat-now .ser{font-size:28px}
+.busy{display:inline-flex;gap:4px;height:16px;align-items:stretch}
+.busy i{width:1px;background:currentColor;opacity:.25}
+.busy i.on{opacity:1;width:2px}
+.sfeat-a{display:flex;gap:10px}
+
+.m .sfeats{gap:64px}
+.m .sfeat{grid-template-columns:1fr;gap:24px}
+.m .sfeat.flip .photo{order:0}
+.m .sfeat-room{font-size:16px}
+.m .sfeat dl div{font-size:15px}
+.m .sfeat-now{flex-wrap:wrap;gap:10px}
+.m .sfeat-now .ser{font-size:20px}

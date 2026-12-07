@@ -70,6 +70,17 @@ own references and requests win where they differ. Add to this file when the use
 
 ## Working with references
 
+- **Never pair a serif with a mono.** Two voices means a sans and a serif, or a sans and a mono, not all three. When a
+  reference pairs a sans with a serif (as White Coffee does), small labels go in the sans, uppercase and tracked.
+- **A strong reference's layout wins over this file's dashboard layout.** For a marketing or shop site modelled on a
+  specific site, follow its section order, type scale, colours and scroll effects closely; keep only the rules here that
+  don't fight it (one signal colour for "needs you", outlined notices, real copy).
+- **Show the pages first.** In the sheet, order the groups so the site's pages come before System and the component
+  gallery, and keep the gallery to the few components worth building from.
+- **Product images**: generate packshots in CSS in the reference's photographic style rather than leaving grey boxes;
+  for atmosphere photos, use free placeholders (CC0 / CC BY-SA, credited), keep them out of git, and fall back to a grey
+  panel when they're missing.
+
 The user often sends images (a dashboard screenshot, a GIF of a network map, a phone mock-up, a radial chart) and
 asks for the look of one part. Take the specific idea (the chart layout, the node style, the wheel), not the whole
 look, and say in the notes which reference each part came from.

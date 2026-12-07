@@ -1,0 +1,9 @@
+.empty{min-height:1016px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;text-align:center}
+.empty-p{font-size:22px;line-height:1.4;max-width:620px}
+.empty-a{display:flex;gap:12px}
+.empty .rb{width:520px;text-align:left}
+.empty .prods{width:100%;margin-top:64px;text-align:left}
+.m .empty{min-height:0;padding-top:72px;gap:22px}
+.m .empty-p{font-size:16px}
+.m .empty-a{flex-direction:column;width:100%}
+.m .empty .rb{width:100%}

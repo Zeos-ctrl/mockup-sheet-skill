@@ -4,6 +4,13 @@ A Claude Code skill that turns a product idea plus reference websites into a ful
 
 See [`mockup-sheet/SKILL.md`](mockup-sheet/SKILL.md) for how it works.
 
+## Example
+
+[`examples/coffee-shop`](examples/coffee-shop/DESIGN.md): a design sheet for a made-up roaster, built to look and
+scroll like [White Coffee](https://white-coffee.com/).
+
+<!-- GIF of the sheet: drag media/sheet-tour.gif into this file on github.com and keep the user-attachments link here -->
+
 ## Requirements
 
 - Python 3 with Pillow (`pip install pillow`)

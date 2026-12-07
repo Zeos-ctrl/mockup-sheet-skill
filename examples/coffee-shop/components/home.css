@@ -1,0 +1,86 @@
+/* hero: charcoal, centred, the first screen (1080 − 64 nav) */
+.hero{min-height:1016px;display:flex;flex-direction:column;align-items:center;gap:36px;padding-top:150px;text-align:center;overflow:hidden}
+.hero-p{font-size:22px;line-height:1.4;max-width:640px}
+.hero-pics{position:relative;width:100%;height:760px;margin-top:80px}
+.hp-a{position:absolute!important;left:50%;width:600px;translate:-50% 0;top:0}
+.hp-b{position:absolute!important;right:8%;width:300px;top:380px}
+
+/* the range: white, centred title, three big packshots */
+.range{display:flex;flex-direction:column;gap:90px}
+.range-more{display:flex;justify-content:center}
+
+/* the collage: photos at different depths around a centred title */
+.slow{min-height:1300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;text-align:center;overflow:hidden}
+.slow-pics{position:absolute;inset:0;pointer-events:none}
+.slow-pics .photo{position:absolute}
+.sp-a{left:7%;top:140px;width:300px}
+.sp-b{right:6%;top:90px;width:460px}
+.sp-c{right:16%;bottom:110px;width:300px}
+.slow .tt,.slow-p,.slow .btn{position:relative;z-index:1}
+.slow-p{font-size:22px;line-height:1.4;max-width:560px}
+
+/* cafés */
+.stores{display:flex;flex-direction:column;gap:80px}
+.srows{border-top:1px solid var(--rule)}
+.srow{display:grid;grid-template-columns:auto 1fr auto 220px;align-items:baseline;gap:24px;padding:22px 0 18px;border-bottom:1px solid var(--rule)}
+.srow h3{font:700 54px/1 var(--sans);letter-spacing:-.035em;text-transform:uppercase}
+.srow .ser{font-size:28px}
+.srow-now{font-size:16px;opacity:.65}
+.srow-a{justify-self:end;display:flex;gap:10px;align-items:center;font-size:12px}
+.srow-a i{width:20px;height:20px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:14px}
+.stores .strip{margin:0 calc(var(--m) * -1);padding:0 var(--m)}
+.stores .strip .photo{width:560px}
+
+/* playlist */
+.playlist{display:flex;flex-direction:column;gap:60px;overflow:hidden}
+.mq{display:flex;flex-direction:column;gap:6px;margin:0 calc(var(--m) * -1)}
+.mq-l{overflow:hidden;white-space:nowrap}
+.mq-l>div{display:inline-flex;gap:28px;animation:mq 60s linear infinite;font:400 86px/1.1 var(--serif);font-style:italic;letter-spacing:-.02em}
+.mq-l.rev>div{animation-direction:reverse}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* footer: three outlined boxes, then the wordmark */
+.foot{display:flex;flex-direction:column;gap:56px;padding-bottom:48px}
+.foot-t{text-align:center;font-size:20px}
+.foot-boxes{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--ink)}
+.foot-boxes>div{display:flex;flex-direction:column;align-items:center;gap:16px;padding:44px 24px}
+.foot-boxes>div+div{border-left:1px solid var(--ink)}
+.foot-boxes .cap{font-size:11px}
+.foot-boxes .ser{font-size:40px;line-height:1;font-style:italic}
+.foot-in{display:flex;width:300px;border-bottom:1px solid currentColor;padding:8px 0;font-size:15px}
+.foot-in input{flex:1;cursor:text}
+.foot-in b{font-weight:500;font-size:12px}
+.foot-b{display:grid;grid-template-columns:1fr auto 1fr;align-items:end}
+.foot-b .cap{font-size:11px;line-height:1.5}
+.foot-mark{font:400 120px/.8 var(--serif);letter-spacing:-.04em}
+
+/* phone */
+.m .hero{min-height:0;padding-top:72px;gap:24px}
+.m .hero-p{font-size:16px}
+.m .hero-p br{display:none}
+.m .hero-pics{height:440px;margin-top:24px}
+.m .hp-a{width:270px}
+.m .hp-b{width:140px;right:-4px;top:250px}
+.m .range{gap:44px}
+.m .slow{min-height:760px;gap:22px}
+.m .sp-a{width:130px;left:-10px;top:40px}
+.m .sp-b{width:170px;right:-20px;top:20px}
+.m .sp-c{width:150px;right:10px;bottom:40px}
+.m .slow-p{font-size:16px}
+.m .stores{gap:40px}
+.m .srow{grid-template-columns:1fr auto;gap:6px 12px;padding:16px 0}
+.m .srow h3{font-size:30px}
+.m .srow .ser{font-size:20px;grid-row:2}
+.m .srow-now{grid-column:1/-1;font-size:13px}
+.m .srow-a{grid-row:1;grid-column:2;font-size:0;gap:0}
+.m .stores .strip .photo{width:260px}
+.m .mq-l>div{font-size:44px;gap:16px}
+.m .playlist{gap:32px}
+.m .foot{gap:32px}
+.m .foot-boxes{grid-template-columns:1fr}
+.m .foot-boxes>div{padding:28px 16px}
+.m .foot-boxes>div+div{border-left:0;border-top:1px solid var(--ink)}
+.m .foot-boxes .ser{font-size:30px}
+.m .foot-in{width:100%}
+.m .foot-b{grid-template-columns:1fr 1fr;gap:20px}
+.m .foot-mark{grid-column:1/-1;grid-row:1;font-size:72px;text-align:center}

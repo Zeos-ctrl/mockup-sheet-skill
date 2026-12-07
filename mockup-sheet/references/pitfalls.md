@@ -26,6 +26,11 @@ Traps hit while building a real sheet, and the fix for each.
   below it (a phone bezel drawn with `box-shadow`, a frame's outline). Pad the wrapper's content.
 - **Class names collide with sheet styles.** The sheet's own `.sw` (swatches) and `.src` (mono source line) restyled
   new components that reused those names. Prefix new components or grep before naming.
+- **The sheet's `.shot h2` outranks a component's heading class.** `.shot h2{font:…}` (0,1,1) beats `.title-h{…}`
+  (0,1,0), so section titles rendered at 22px in the serif. Raise the component rule (`.tt .tt-h`, `.rd .grp>h2`) or
+  don't use `h2` for component headings.
+- **Don't name a size class `m`.** `.m` is the phone scope, so `.m .x` phone rules also hit a desktop element inside a
+  `size: 'm'` component. Use `md`.
 - **Inline custom properties beat stylesheet ones.** A phone rule `--cols:2` loses to `style="--cols:6"` on the shared
   markup; mark the phone override `!important`.
 - **rAF timestamps can be earlier than `performance.now()`** taken when the animation started, so progress goes
@@ -52,6 +57,17 @@ Traps hit while building a real sheet, and the fix for each.
   of dots). Sample a sequence and look for change, then for the final value.
 - **Very tall single screenshots** are slow and hard to read. Screenshot frames individually and stitch with PIL if
   you need a row for comparison.
+
+- **Sites with smooth-scroll libraries (Lenis, Locomotive) don't scroll the document**: `scrollTo` and
+  `scrollHeight` stay at one screen. Screenshot a reference like that by sending `Input.dispatchMouseEvent` with
+  `type: 'mouseWheel'` and waiting between shots.
+- **Recording a GIF of a frame**: screenshot the frame's clip in a loop with timestamps, write an ffmpeg concat list with
+  each frame's real duration, then encode with one global palette (`palettegen=max_colors=128`, `paletteuse=dither=bayer`).
+  Without dithering, soft gradients band; per-frame palettes double the file size.
+- **Keep GIFs and screenshots out of git.** Drag the GIF into a README or issue on github.com and commit only the
+  `user-attachments` link it gives you (10 MB limit for images; about 800 px wide, 10 fps and 96 colours fits a 25 s tour).
+- **Playwright's browser install can hang while unzipping on new Node versions.** The zip in the temp folder is
+  complete; unzip it into `~/.cache/ms-playwright/<name>/` yourself and point `BROWSER` at the binary.
 
 ## Process
 

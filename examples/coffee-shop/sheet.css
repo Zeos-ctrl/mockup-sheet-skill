@@ -1,0 +1,45 @@
+/* the sheet itself (this page only): top bar, frames, notes, motion-lab benches. Never shipped. */
+body{margin:0;background:var(--paper);color:var(--ink);font:13px/1.5 var(--mono)}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--paper);border-bottom:1px solid var(--rule);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.topbar select,.topbar button{font:inherit;color:inherit;background:none;border:1px solid var(--rule);padding:4px 8px;text-transform:inherit;letter-spacing:inherit;cursor:pointer}
+.topbar [aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.topbar .sp{flex:1}
+.page{padding:76px 16px 80px}
+main{display:flex;flex-direction:column;align-items:center;gap:56px;min-width:0}
+.grp-h{margin:24px 0 -32px;font-size:11px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.2em}
+.shot{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;scroll-margin-top:64px}
+.shot h2{margin:0;font:400 22px/24px var(--serif)}
+.shot .note{margin:0;max-width:720px;color:var(--muted);text-align:center;font:15px/21px var(--serif)}
+.shot .note b{color:var(--ink);font-weight:400;font-style:italic}
+.shot .shot-src{margin:0;font-size:10px;color:var(--muted);letter-spacing:.06em}
+.frame{max-width:100%;overflow-x:auto;padding-bottom:4px}
+.shot{content-visibility:auto;contain-intrinsic-size:auto 820px}   /* frames off screen aren't rendered: keeps a long sheet smooth */
+/* every screen is a pair: the desktop page drawn at a real 1920×1080 and scaled to fit, and the same page on a phone
+   beside it at the same height. JS sets --fw (desktop width), --s (desktop scale) and --ps (phone scale). */
+.pair{display:flex;gap:24px;align-items:flex-start;justify-content:center;flex-wrap:wrap;padding:calc(14px * var(--ps,.8)) 2px}
+.fit{width:var(--fw,min(1200px,calc(100vw - 32px)));aspect-ratio:16/9;border:1px solid var(--rule);border-radius:14px;overflow:hidden}
+.win{width:1920px;height:1080px;overflow:hidden;position:relative;transform:scale(var(--s,.625));transform-origin:0 0}
+.actual .fit{width:1920px}
+/* phone: iPhone-sized 393×852 with a dark bezel, status bar either side of the Dynamic Island, home indicator */
+.phone{flex:none;margin:0 calc(11px * var(--ps,.8));width:calc(393px * var(--ps,.8));height:calc(852px * var(--ps,.8));border-radius:calc(55px * var(--ps,.8));overflow:hidden;box-shadow:0 0 0 calc(11px * var(--ps,.8)) #0c0c0d,0 0 0 calc(12px * var(--ps,.8)) #3a3a3d}
+.phone>.win{width:393px;height:852px;transform:scale(var(--ps,.8));display:flex;flex-direction:column}
+.phone.long{height:auto}.phone.long>.win{height:auto}
+.m .sbar{height:59px;flex:none;display:grid;grid-template-columns:1fr 126px 1fr;align-items:center;padding:0 22px 0 30px;font:600 17px -apple-system,"Inter",sans-serif;color:var(--ink)}
+.m .sbar b{font-weight:600;justify-self:center;padding-top:2px}
+.m .sbar .island{display:block;width:126px;height:37px;border-radius:19px;background:#000;align-self:start;margin-top:11px}
+.m .sbar span{justify-self:center;display:flex;gap:6px;align-items:center;padding-top:2px}.m .sbar svg{fill:currentColor}
+.m .home{position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:var(--ink);z-index:9;pointer-events:none}
+.m>.ui{flex:1;height:auto;min-height:0}
+.sys{width:1000px;max-width:100%;padding:28px;border:1px solid var(--rule);display:grid;gap:28px;height:auto}
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.sw div{display:flex;flex-direction:column;gap:6px;font-size:10px}.sw i{height:56px;border:1px solid var(--rule)}
+/* component gallery: each variant labelled with the call that draws it */
+.demo-variants{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.demo-variants figure{margin:0;display:flex;flex-direction:column;gap:8px}
+.demo-variants figcaption{font-size:10px;color:var(--muted);text-transform:none}
+/* motion lab benches */
+.lab{width:1000px;max-width:100%;height:auto;overflow:visible;display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px}
+.bench{border:1px solid var(--rule);display:flex;flex-direction:column;min-width:0}
+.bench>header{display:flex;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--rule)}
+.bench .stage{position:relative;height:320px;overflow:hidden;background:var(--wash);display:grid;place-items:center}
+.bench .ctl{display:flex;gap:10px;padding:10px 12px;align-items:center;min-height:62px}
+.bench>p{margin:0;padding:0 12px 14px;font-size:14px;line-height:18px}

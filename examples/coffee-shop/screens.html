@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rest Days UI</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;700&display=swap">
+<!-- product styles: tokens and base, then one file per component -->
+<link rel="stylesheet" href="rest-days.css">
+<link rel="stylesheet" href="components/motion.css">
+<link rel="stylesheet" href="components/title.css">
+<link rel="stylesheet" href="components/restbar.css">
+<link rel="stylesheet" href="components/pack.css">
+<link rel="stylesheet" href="components/photo.css">
+<link rel="stylesheet" href="components/nav.css">
+<link rel="stylesheet" href="components/seg.css">
+<link rel="stylesheet" href="components/product.css">
+<link rel="stylesheet" href="components/home.css">
+<link rel="stylesheet" href="components/detail.css">
+<link rel="stylesheet" href="components/stores.css">
+<link rel="stylesheet" href="components/order.css">
+<link rel="stylesheet" href="components/status.css">
+<link rel="stylesheet" href="components/notice.css">
+<link rel="stylesheet" href="components/empty.css">
+<!-- the sheet's own chrome (frames, top bar, benches); never shipped -->
+<link rel="stylesheet" href="sheet.css">
+</head>
+<body>
+<header class="topbar">
+  <span>Rest Days · UI draft</span>
+  <select id="jump" aria-label="Jump to a screen"></select>
+  <span class="sp"></span>
+  <button id="glow" aria-pressed="true" title="The glow on the order-ready card">glow</button>
+  <button id="actual" aria-pressed="false" title="Show desktop frames at 1920 × 1080, one pixel per pixel">actual size</button>
+  <span role="group" aria-label="Theme"><button data-t="" aria-pressed="true">auto</button> <button data-t="light" aria-pressed="false">day</button> <button data-t="dark" aria-pressed="false">night</button></span>
+</header>
+<div class="page"><main id="screens"></main></div>
+
+<!-- Classic scripts, not modules: modules are blocked on file://. Order matters: sheet, data, components, lab, screens. -->
+<script src="sheet.js"></script>
+<script src="data.js"></script>
+<script src="components/motion.js"></script>
+<script src="components/title.js"></script>
+<script src="components/restbar.js"></script>
+<script src="components/pack.js"></script>
+<script src="components/photo.js"></script>
+<script src="components/nav.js"></script>
+<script src="components/screen.js"></script>
+<script src="components/seg.js"></script>
+<script src="components/product.js"></script>
+<script src="components/home.js"></script>
+<script src="components/detail.js"></script>
+<script src="components/stores.js"></script>
+<script src="components/order.js"></script>
+<script src="components/status.js"></script>
+<script src="components/notice.js"></script>
+<script src="components/empty.js"></script>
+<script src="lab/benches.js"></script>
+<script src="screens/site.js"></script>
+<script src="screens/order.js"></script>
+<script src="screens/states.js"></script>
+</body>
+</html>

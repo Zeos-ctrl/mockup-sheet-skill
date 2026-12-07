@@ -1,0 +1,13 @@
+.rb{position:relative}
+.rb-t{display:flex;justify-content:space-between;height:14px;align-items:flex-end}
+.rb-t i{width:1px;height:50%;background:currentColor;opacity:.25}
+.rb-t i.b{height:75%}
+.rb-t i.on{opacity:1}
+.rb-t i.now{height:100%;width:2px}
+.rb.go .rb-t i.on{animation:rb-tick .5s ease-out both;animation-delay:calc(var(--i) * 30ms)}
+@keyframes rb-tick{from{opacity:.25}}
+
+.rb.big .rb-t{height:28px}
+.rb-leg{display:grid;grid-template-columns:7fr 14fr 9fr;margin-top:10px;font-size:11px}
+.rb-leg span{border-top:1px solid var(--rule);padding-top:8px;opacity:.65}
+.rb-say{font:400 26px/1.2 var(--serif);margin-top:16px!important}
