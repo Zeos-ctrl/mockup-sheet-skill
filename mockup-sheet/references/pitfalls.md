@@ -18,8 +18,7 @@ Traps hit while building a real sheet, and the fix for each.
   `scale` and `rotate` (separate properties) without the two fighting.
 - **`crispEdges` on rotated SVG** (barcodes, lines) breaks up thin bars; switch to `shape-rendering:auto` when tilted.
 - **Escaping in generated JS.** When a Python raw string writes JS, `\\'` becomes a literal `\\'` in the file and ends
-  the JS string early. Parse-check after generating:
-  `node -e "new Function(require('fs').readFileSync('screens.html','utf8').match(/<script>([\s\S]*?)<\/script>/g).map(s=>s.slice(8,-9)).join(';'))"`.
+  the JS string early. Parse-check after generating: `for f in design/*.js design/*/*.js; do node --check "$f"; done`.
 
 - **`height:100%` plus padding** on a frame's root overflows it unless `box-sizing:border-box`; the bottom of the nav
   gets clipped by exactly the padding.
@@ -57,6 +56,10 @@ Traps hit while building a real sheet, and the fix for each.
 ## Process
 
 - **A summary is not the source.** Page-summary tools paraphrase; fonts and colour values come from the raw CSS.
+- **A new component file that isn't in `screens.html`** fails as `ReferenceError: x is not defined` in the console, and
+  CSS without a `<link>` renders the component unstyled. Two files declaring the same top-level `const` fail with
+  `Identifier 'x' has already been declared`. Read the console (`Runtime.evaluate` or a headless run) when a sheet
+  renders blank.
 - **Search-and-replace edits in long files**: when replacing a block between two anchors, make sure the end anchor is
   the *next section marker*, not the next occurrence of a common token — otherwise you delete everything in between.
   Assert every anchor exists and write the file only after all edits succeed.

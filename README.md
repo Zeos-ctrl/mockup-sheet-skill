@@ -1,6 +1,6 @@
 # mockup-sheet
 
-A Claude Code skill that turns a product idea plus reference websites into a full UI design sheet: `DESIGN.md`, one shared CSS file, and a `screens.html` with every page as desktop + phone mock-ups, day/night themes, a playable motion lab, and headless-browser checks.
+A Claude Code skill that turns a product idea plus reference websites into a full UI design sheet: `DESIGN.md`, shared tokens CSS, one file per UI component, and a `screens.html` that composes them into every page as desktop + phone mock-ups, day/night themes, a playable motion lab, and headless-browser checks.
 
 See [`mockup-sheet/SKILL.md`](mockup-sheet/SKILL.md) for how it works.
 

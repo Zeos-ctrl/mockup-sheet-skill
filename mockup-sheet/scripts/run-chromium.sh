@@ -6,7 +6,8 @@ set -e
 page=$1; shift
 case $page in http*|file:*) url=$page ;; *) url="file://$(realpath "$page")" ;; esac
 # BROWSER overrides the lookup (e.g. Playwright's chrome-headless-shell, or Chrome inside its .app on macOS)
-browser=${BROWSER:-$(command -v chromium || command -v chromium-browser || command -v google-chrome || command -v google-chrome-stable)}; [ -n "$browser" ] \
+mac="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"; [ -x "$mac" ] || mac=
+browser=${BROWSER:-$(command -v chromium || command -v chromium-browser || command -v google-chrome || command -v google-chrome-stable || echo "$mac")}; [ -n "$browser" ] \
   || { echo "no Chromium or Chrome found" >&2; exit 1; }
 port=${CDP_PORT:-9333}; prof=$(mktemp -d)
 "$browser" --headless=new --disable-gpu --hide-scrollbars --remote-debugging-port="$port" --window-size=1300,1000 \
